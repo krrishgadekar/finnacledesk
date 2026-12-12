@@ -35,11 +35,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. **Module 1:** So far I've built the foundation layer where the chat page sends messages to `handler.py`, which calls my `call_gemini()` function in `gemini_client.py` to talk to Google's Gemini API. The architecture keeps these pieces separate on purpose—the handler doesn't know how to call Gemini, and the Gemini client doesn't know anything about employees or the web server. This separation means if we needed to swap out Gemini for a different model later, I'd only touch `gemini_client.py`, and everything else would keep working exactly the same way.
+
 2.
+
 3.
-4.
-5.
+
+4. **Module 1:** When Gemini's API hits an error, my implementation in `gemini_client.py` automatically retries the request up to three times total, with exponential backoff that waits 1 second, then 2, then 4 seconds between attempts. I tested this by running the unit tests that simulate API failures, and after all three attempts fail, the system raises a GeminiAPIError that handler.py converts into a friendly message like "I'm having trouble connecting right now." During my live testing with the Wi-Fi done check, a real question took about 3.45 seconds and returned 82 tokens, showing the system handles both successes and recovers gracefully from temporary network issues.
+
+5. **Module 1:** Only the employee's question text and a system instruction go to Gemini—no sensitive data like API keys or internal employee records are ever sent. The GEMINI_API_KEY lives in the `.env` file and gets passed directly to the API client without being logged or stored anywhere else, which I verified by running the key-check command before committing. The asker's identity comes from a trusted source (the server's employee list in `data/employees.csv`), not from the message itself, so someone can't pretend to be another employee just by typing a different ID.
+
 6.
-7.
-8.
+
+7. **Module 1:** When I asked "What is FinnacleDesk?" through the CLI, Gemini used 44 input tokens and 38 output tokens for a total of 82 tokens, and the whole thing took 3.45 seconds. Looking at the LangSmith trace, I can see the exact token counts and calculate the cost per request, which helps track how expensive each conversation becomes. The retry logic means that if the first attempt fails, the total time goes up because we're waiting between tries, but it's worth it since most temporary errors clear up within those few seconds.
+
+8. **Module 1:** I built the entire `call_gemini()` function body in `gemini_client.py` from scratch—the given code only had the imports, the decorator, and a NotImplementedError placeholder. I followed the G.U.I.D.E. workflow documented in `guide-docs/`, writing requirements first, then an execution plan, then the code generation plan with 17 checkboxes that I ticked off as I went. Looking back at the requirements stage, I answered four design questions about retry behavior and logging, and I'm glad I went with option A for all of them (retry all exceptions, log every attempt) because it makes debugging so much easier when something actually goes wrong in production.
