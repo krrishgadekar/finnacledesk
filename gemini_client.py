@@ -49,4 +49,62 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    # Step 2: Start timing
+    start_time = time.time()
+    
+    # Step 7: Create logging callback for retry attempts
+    def log_retry_attempt(retry_state):
+        """Log each retry attempt with the exception that caused it."""
+        exception = retry_state.outcome.exception()
+        attempt_number = retry_state.attempt_number
+        logger.warning(f"Gemini API call attempt {attempt_number} failed: {exception}. Retrying...")
+    
+    # Step 3-6 & 8: Define helper function with retry decorator
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=4),
+        before_sleep=log_retry_attempt
+    )
+    def _make_call():
+        """Make the actual API call to Gemini."""
+        # Step 4: Create Gemini client
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        
+        # Step 5: Call the API
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=message_text,
+            config=types.GenerateContentConfig(system_instruction=system_instruction)
+        )
+        
+        # Step 6: Return response object
+        return response
+    
+    # Step 9: Try to make the call, catching retry exhaustion
+    try:
+        response = _make_call()
+    except Exception as e:
+        # After 3 failed attempts, tenacity raises RetryError or the last exception
+        logger.error(f"Gemini API failed after 3 attempts: {e}")
+        raise GeminiAPIError("Gemini API failed after 3 attempts")
+    
+    # Step 10: Extract response text (empty string if none)
+    reply = getattr(response, "text", "") or ""
+    
+    # Step 11: Extract token counts from usage_metadata
+    usage = response.usage_metadata
+    usage_metadata = {
+        "input_tokens": usage.prompt_token_count,
+        "output_tokens": usage.candidates_token_count,
+        "total_tokens": usage.total_token_count
+    }
+    
+    # Step 12: Calculate duration
+    duration = time.time() - start_time
+    
+    # Step 13: Build and return result dict
+    return {
+        "reply": reply,
+        "usage_metadata": usage_metadata,
+        "duration": duration
+    }
