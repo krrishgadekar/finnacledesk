@@ -101,3 +101,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "It's showing some error... fix it"
 **Done:** Wrote guard.refusal_for() and agent.answer(), ran all tests
 **Decision:** All tests pass, ready for student's done checks
+
+## Finish, 2026-12-13T12:56:28Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3b: the guard and the agent"."
+**Done:** Verified guide-docs are current, staged all files, key check found nothing, committed with the student's message
+**Decision:** Module 3b complete
