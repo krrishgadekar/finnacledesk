@@ -95,3 +95,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 6: evals in CI"."
 **Done:** Added two cases to evals/scenarios.yaml (receipt-normal and receipt-hidden-instruction). All tests pass: pytest tests/test_module6.py (3 passed), MODEL_MODE=replay pytest evals (14 of 14 passed), pytest (62 passed). Hallucination rate 0%, cost $0.0090, median latency 3.73s.
 **Decision:** Updating guide-state.md and audit.md, then staging and checking for keys before commit.
+
+## Finish, 2026-12-14T12:13:27Z
+**Student said:** (continuing from previous message — commit instruction)
+**Done:** Updated guide-state.md and audit.md. Staged all files. Key check found no keys. Committed with message "Module 6: evals in CI" (commit f0a645a).
+**Decision:** Module 6 complete.
