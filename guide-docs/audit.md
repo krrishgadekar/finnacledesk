@@ -101,3 +101,8 @@ continue again... there was a network issue"
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 5: the manager decides"."
 **Done:** Implemented all four functions in links.py. All tests pass: pytest tests/test_module5.py (9 passed), pytest (59 passed), approvals.py list shows waiting claim with links, approvals.py decide works correctly (first click records, second refuses), check.py passes (9/9 checks).
 **Decision:** Updating guide-state.md and audit.md, then staging and checking for keys before commit.
+
+## Finish, 2026-12-14T10:50:22Z
+**Student said:** (continuing from previous message — commit instruction)
+**Done:** Updated guide-state.md and audit.md. Staged all files. Key check found no keys. Verified data/approval.key is in .gitignore. Committed with message "Module 5: the manager decides" (commit 606c85e).
+**Decision:** Module 5 complete.
